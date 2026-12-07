@@ -1,0 +1,19 @@
+[project]
+name = "sssa-mnk-projekt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Adel khalaf", email = "Adel@khalaf.de" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+]
+
+[project.scripts]
+sssa-mnk-projekt = "sssa_mnk_projekt:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
