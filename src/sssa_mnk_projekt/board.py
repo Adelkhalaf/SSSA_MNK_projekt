@@ -27,7 +27,7 @@ class Board:
     def place(self, row, col, player_number):
         if not 0 <= row <= self.m - 1:
             raise ValueError("Ungültige Eingabe, die angegebene Zeile liegt nicht auf dem Spielfeld")
-        if not 0 <= col <= self.m - 1:
+        if not 0 <= col <= self.n - 1:
             raise ValueError("Ungültige Eingabe, die angegebene Spalte liegt nicht auf dem Spielfeld")
         if self.array[row][col] != 0:
             raise ValueError("Dieses Feld ist leider schon besetzt")
@@ -35,3 +35,74 @@ class Board:
             self.array[row][col] = int(player_number)
         else:
             raise ValueError("Ungültige Eingabe, Die Nummer des Spielers kann nur 1 oder 2 sein.")
+        
+    def display(self):
+        buchstaben_zuweisung = "abcdefghij"[:self.n]
+        print("  " + " ".join(buchstaben_zuweisung))
+        wert_zu_zeichen = {0:".", 1:"X", 2:"O"}
+        for zeile_index in range(self.m):
+            zeile = self.array[zeile_index]
+            zeichen = []
+            for wert in zeile:
+                zeichen.append(wert_zu_zeichen[wert])
+            print(f"{zeile_index + 1} {" ".join(zeichen)}") 
+    
+    def winner(self):
+        for zeile in self.array:
+            zaehler_spieler1 = 0
+            zaehler_spieler2 = 0
+            for wert in zeile:
+                if wert == 0:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = 0
+                elif wert == 1:
+                    zaehler_spieler1 = zaehler_spieler1 + 1
+                    zaehler_spieler2 = 0
+                elif wert == 2:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = zaehler_spieler2 + 1
+                if zaehler_spieler1 == self.k:
+                    return 1
+                elif zaehler_spieler2 == self.k:
+                    return 2
+                
+        for spalte in range(self.n):
+            zaehler_spieler1 = 0
+            zaehler_spieler2 = 0
+            for zeile_index in range(self.m):
+                wert = self.array[zeile_index][spalte]
+                if wert == 0:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = 0
+                elif wert == 1:
+                    zaehler_spieler1 = zaehler_spieler1 + 1
+                    zaehler_spieler2 = 0
+                elif wert == 2:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = zaehler_spieler2 + 1
+                if zaehler_spieler1 == self.k:
+                    return 1
+                elif zaehler_spieler2 == self.k:
+                    return 2
+        #diagonale muss ich noch weitermachen, ist noch nicht fertig
+        zaehler_spieler1 = 0
+        zaehler_spieler2 = 0
+        zeile = 0
+        spalte = 0
+        while zeile < self.m and spalte < self.n:
+            wert = self.array[zeile][spalte]
+            if wert == 0:
+                zaehler_spieler1 = 0
+                zaehler_spieler2 = 0
+            elif wert == 1:
+                zaehler_spieler1 = zaehler_spieler1 + 1
+                zaehler_spieler2 = 0
+            elif wert == 2:
+                zaehler_spieler1 = 0
+                zaehler_spieler2 = zaehler_spieler2 + 1
+            if zaehler_spieler1 == self.k:
+                return 1
+            elif zaehler_spieler2 == self.k:
+                return 2
+            zeile = zeile + 1
+            spalte = spalte + 1
