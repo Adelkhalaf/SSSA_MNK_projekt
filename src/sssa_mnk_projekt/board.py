@@ -38,16 +38,17 @@ class Board:
         
     def display(self):
         buchstaben_zuweisung = "abcdefghij"[:self.n]
-        print("  " + " ".join(buchstaben_zuweisung))
+        print("   " + " ".join(buchstaben_zuweisung))
         wert_zu_zeichen = {0:".", 1:"X", 2:"O"}
         for zeile_index in range(self.m):
             zeile = self.array[zeile_index]
             zeichen = []
             for wert in zeile:
                 zeichen.append(wert_zu_zeichen[wert])
-            print(f"{zeile_index + 1} {" ".join(zeichen)}") 
+            print(str(zeile_index + 1).rjust(2) + " " + " ".join(zeichen))
     
     def winner(self):
+        #waagerecht
         for zeile in self.array:
             zaehler_spieler1 = 0
             zaehler_spieler2 = 0
@@ -65,7 +66,7 @@ class Board:
                     return 1
                 elif zaehler_spieler2 == self.k:
                     return 2
-                
+         #senkrecht       
         for spalte in range(self.n):
             zaehler_spieler1 = 0
             zaehler_spieler2 = 0
@@ -84,25 +85,61 @@ class Board:
                     return 1
                 elif zaehler_spieler2 == self.k:
                     return 2
-        #diagonale muss ich noch weitermachen, ist noch nicht fertig
-        zaehler_spieler1 = 0
-        zaehler_spieler2 = 0
-        zeile = 0
-        spalte = 0
-        while zeile < self.m and spalte < self.n:
-            wert = self.array[zeile][spalte]
-            if wert == 0:
-                zaehler_spieler1 = 0
-                zaehler_spieler2 = 0
-            elif wert == 1:
-                zaehler_spieler1 = zaehler_spieler1 + 1
-                zaehler_spieler2 = 0
-            elif wert == 2:
-                zaehler_spieler1 = 0
-                zaehler_spieler2 = zaehler_spieler2 + 1
-            if zaehler_spieler1 == self.k:
-                return 1
-            elif zaehler_spieler2 == self.k:
-                return 2
-            zeile = zeile + 1
-            spalte = spalte + 1
+        
+        #diagonal oben nach unten
+        start_felder = []
+        for spalte in range(self.n):
+            start_felder.append((0,spalte))
+        for zeile in range(1, self.m):
+            start_felder.append((zeile, 0))
+        for start_zeile, start_spalte in start_felder:
+            zaehler_spieler1 = 0
+            zaehler_spieler2 = 0
+            zeile = start_zeile
+            spalte = start_spalte
+            while zeile < self.m and spalte < self.n:
+                wert = self.array[zeile][spalte]
+                if wert == 0:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = 0
+                elif wert == 1:
+                    zaehler_spieler1 = zaehler_spieler1 + 1
+                    zaehler_spieler2 = 0
+                elif wert == 2:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = zaehler_spieler2 + 1
+                if zaehler_spieler1 == self.k:
+                    return 1
+                elif zaehler_spieler2 == self.k:
+                    return 2
+                zeile = zeile + 1
+                spalte = spalte + 1
+    #diagonal unten nach oben
+        start_felder = []
+        for zeile in range(self.m):
+            start_felder.append((zeile, 0))
+        for spalte in range(1, self.n):
+            start_felder.append((self.m - 1, spalte))
+        for start_zeile, start_spalte in start_felder:
+            zaehler_spieler1 = 0
+            zaehler_spieler2 = 0
+            zeile = start_zeile
+            spalte = start_spalte
+            while zeile >= 0 and spalte < self.n:
+                wert = self.array[zeile][spalte]
+                if wert == 0:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = 0
+                elif wert == 1:
+                    zaehler_spieler1 = zaehler_spieler1 + 1
+                    zaehler_spieler2 = 0
+                elif wert == 2:
+                    zaehler_spieler1 = 0
+                    zaehler_spieler2 = zaehler_spieler2 + 1
+                if zaehler_spieler1 == self.k:
+                    return 1
+                elif zaehler_spieler2 == self.k:
+                    return 2
+                zeile = zeile - 1
+                spalte = spalte + 1
+        return None
