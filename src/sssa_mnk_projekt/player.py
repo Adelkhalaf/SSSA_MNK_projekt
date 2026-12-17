@@ -37,7 +37,3 @@ class Player:
             return zeilen_nullbasiert, spalten_nullbasiert # ruckgabe der zeilen und spalten in 0 indexerung -> (zeilen,spalten)
         except KeyError:
             return "die eingabe liegt in der spielfeld bzw die eingabe existiert nciht"
-
-a = Player("a",1)
-
-b = print(a.choose_move("11a"))
