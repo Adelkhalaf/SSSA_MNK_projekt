@@ -1,3 +1,5 @@
+from board import Board
+
 class Game:
     def __init__(self, m, n, k, player1, player2):
         self.m = int(m)
