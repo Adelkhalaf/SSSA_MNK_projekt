@@ -1,16 +1,17 @@
 import random 
 
 class Random_Player(Player):
+    def __init__(self, name, number):
+        super().__init__(name,number)
 
-#superinit
     def choose_move(self, board):
-        spalten = {"a":0, "b":1, "c":2, "d":3, "e":4, "f":5, "g":6, "h":7, "i":8, "j":9}    
-        zeilen = {"1":0, "2":1, "3":2, "4":3, "5":4, "6":5, "7":6, "8":7, "9":8, "10":9}
+        freie_felder = []      #leere Liste wird für freie Felder erstellt
 
-    zufaellige_spalte = random.choice(list(spalten.values()))
-    zufaellige_zeile = random.choice(list(zeilen.values())) 
+        for row in range(board.m):   #Geht alle Zeilen durch
+            for col in range(board.n):   #Geht alle Spalten durch
+                if board.array[row][col]==0:   #Ist das Feld frei
+                    freie_felder.append(row, col) #Die Koordinaten werden in der liste gespeichert
+        if len(freie_felder)==0:      #Ist die liste leer
+            return None
 
-    return zufaellige_spalte, zufaellige_zeile
-
-
-
+        return random.choice(freie_felder)            
